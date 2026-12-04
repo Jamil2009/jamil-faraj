@@ -74,7 +74,11 @@ p .han{white-space:nowrap}
 html[lang="zh"] .label{font-family:var(--han);font-size:13px;letter-spacing:.12em}
 
 /* ── top bar ─────────────────────────────── */
-.top{position:sticky;top:0;z-index:20;background:rgba(243,238,227,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding:20px 0 17px;border-bottom:1px solid var(--ink)}
+/* the bar's paper runs edge to edge (::before), so no notches show beside the column */
+body{overflow-x:clip}
+.top::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:rgba(243,238,227,.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+@supports not (overflow-x:clip){.top::before{left:0;width:100%;transform:none}}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding:20px 0 17px;border-bottom:1px solid var(--ink)}
 .top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left}
 @supports (animation-timeline:scroll()){.top::after{animation:progress linear both;animation-timeline:scroll(root)}}
 @keyframes progress{to{transform:scaleX(1)}}
