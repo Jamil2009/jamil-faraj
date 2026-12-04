@@ -183,6 +183,23 @@ html[lang="zh"] .record .val{font-size:23px}
 .sports p{font-size:.94em;margin:0}
 .pitch{width:100%;max-width:210px;height:auto;margin:22px 0 0;display:block}
 
+/* projects */
+.projects-intro{margin:0 0 44px}
+.project{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:44px;align-items:start;border-top:1px solid var(--ink);padding:26px 0 0}
+.project + .project{margin-top:64px}
+.shot{display:block;background:#fff;padding:8px;box-shadow:0 1px 1px rgba(28,26,22,.12),0 10px 26px -12px rgba(28,26,22,.45);transition:transform .28s var(--ease)}
+.project:nth-child(odd) .shot{transform:rotate(-1.2deg)}
+.project:nth-child(even) .shot{transform:rotate(1deg)}
+.shot:active{transform:rotate(0) scale(.985)}
+@media (hover:hover){.shot:hover{transform:rotate(0) translateY(-4px)}}
+.shot img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.project .tag{margin:6px 0 16px}
+.project p{font-size:.94em}
+.project p strong{font-weight:600}
+.project .built{color:var(--soft);font-size:.86em;line-height:1.5}
+.project .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn.sm{height:42px;padding:0 18px;font-size:17px}
+
 /* contact */
 .mail{font-size:clamp(26px,4.4vw,52px);line-height:1.1;letter-spacing:-.01em;text-decoration-thickness:2px;word-break:break-word}
 .contact-rows{margin:36px 0 0;border-top:1px solid var(--rule);max-width:34em}
@@ -226,7 +243,7 @@ dialog.closing .close{opacity:0}
   [data-i18n]{transition:none}
   .top::after{display:none}
   dialog[open]::backdrop,.close{animation:none}
-  .paper button,.btn,.chip,.key{transition:none}
+  .paper button,.btn,.chip,.key,.shot{transition:none}
 }
 
 /* ── small screens ─────────────────────────────── */
@@ -252,6 +269,7 @@ dialog.closing .close{opacity:0}
   .papers{grid-template-columns:1fr;gap:40px}
   .paper img{height:auto;max-height:420px}
   .sports{grid-template-columns:1fr;gap:32px}
+  .project{grid-template-columns:1fr;gap:28px}
   .keys{height:170px}
   .key{font-size:0}
   .contact-rows div{flex-direction:column;gap:2px}
@@ -280,6 +298,7 @@ body{background:transparent!important;position:relative}
     <nav aria-label="Sections">
       <a href="#letter" data-i18n="nav.letter">Letter</a>
       <a href="#record" data-i18n="nav.record">Record</a>
+      <a href="#projects" data-i18n="nav.projects">Projects</a>
       <a href="#piano" data-i18n="nav.piano">Piano</a>
       <a href="#sport" data-i18n="nav.sport">Sport</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
@@ -302,6 +321,7 @@ body{background:transparent!important;position:relative}
         <div class="cta rise" style="--i:3">
           <a class="btn solid" href="mailto:farajjamil2009@gmail.com" data-i18n="cta.mail">Write to me</a>
           <a class="btn" href="https://wa.me/994507500078" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn" href="#projects" data-i18n="cta.projects">My projects</a>
         </div>
       </div>
 
@@ -373,6 +393,47 @@ body{background:transparent!important;position:relative}
         <tr><th class="label" data-i18n="rec.langs">Languages</th><td><div class="val" data-i18n="rec.langsV">Azerbaijani, Russian, English</div><div class="note" data-i18n="rec.langsN">Currently studying Chinese (<span class="han">中文</span>).</div></td></tr>
         <tr><th class="label" data-i18n="rec.major">Intended major</th><td><div class="val" data-i18n="rec.majorV">Computer Science &amp; Technology</div><div class="note" data-i18n="rec.majorN"><span class="han">计算机科学与技术</span> · algorithms, artificial intelligence, software engineering.</div></td></tr>
       </table>
+    </section>
+
+    <!-- Projects -->
+    <section class="sec" id="projects">
+      <header class="rv">
+        <div class="label" data-i18n="pj.kicker">Built by me</div>
+        <h2 data-i18n="pj.title">My projects</h2>
+      </header>
+      <div>
+        <p class="measure projects-intro rv" data-i18n="pj.intro">Two projects I have made and published. Both are open: you can try them right in the browser, and the code is on GitHub.</p>
+
+        <article class="project rv">
+          <a class="shot" href="https://jamil2009.github.io/boxvision/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/project-boxvision.jpg" alt="" width="1200" height="750" loading="lazy"></a>
+          <div>
+            <h3>BoxVision</h3>
+            <div class="label tag" data-i18n="bv.tag">AI · computer vision</div>
+            <p data-i18n="bv.what"><strong>What it is.</strong> An AI boxing coach that runs in the browser. Point a phone camera at yourself and it counts your punches, measures how fast they are and says “Hands up!” out loud when your guard drops. After each round it shows a report with a coach’s notes and drills.</p>
+            <p data-i18n="bv.why"><strong>Why.</strong> In a group class one coach watches 10–20 people, and beginners repeat the same mistakes for months. Video analysis exists for professional teams, not for an ordinary gym in Baku. BoxVision gives part of it to anyone with a phone. The video never leaves the device, and the app works offline, in four languages and in mainland China.</p>
+            <p class="built" data-i18n="bv.built">Inside: pose estimation with MediaPipe (33 body points), a punch detector checked against hand-labelled real gym footage, 134 automated tests.</p>
+            <div class="links">
+              <a class="btn solid sm" href="https://jamil2009.github.io/boxvision/" target="_blank" rel="noopener" data-i18n="pj.open">Open the app</a>
+              <a class="btn sm" href="https://github.com/Jamil2009/boxvision" target="_blank" rel="noopener" data-i18n="pj.code">Code on GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project rv">
+          <a class="shot" href="https://caspianpulse.com" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/project-caspian.jpg" alt="" width="1024" height="678" loading="lazy"></a>
+          <div>
+            <h3>Caspian Pulse</h3>
+            <div class="label tag" data-i18n="cp.tag">Satellite data · ecology</div>
+            <p data-i18n="cp.what"><strong>What it is.</strong> A website that uses 40 years of satellite images to show how the Caspian Sea is retreating from the beaches near Baku. A slider moves through the years from 1985 to 2025, and a forecast shows where the shore may be by 2030. At Bilgah and Shikhov the beach grows by about 3 metres a year; in the shallow north the sea has lost almost 11,000 km² since 1995.</p>
+            <p data-i18n="cp.why"><strong>Why.</strong> The Caspian is falling. People in Baku can see it, but rarely have numbers. The site turns the satellite record into facts anyone can check, and then into action: advice on what each person can do, an ideas wall where anyone can suggest how to help the Caspian, and links to organisations to join.</p>
+            <p class="built" data-i18n="cp.built">Inside: a Python pipeline over Landsat and Sentinel-2 images (water index, shoreline measurement, sea-level data), a React and TypeScript site, a moderated ideas wall, four languages.</p>
+            <div class="links">
+              <a class="btn solid sm" href="https://caspianpulse.com" target="_blank" rel="noopener" data-i18n="pj.site">Open the site</a>
+              <a class="btn sm" href="https://github.com/Jamil2009/caspian-pulse" target="_blank" rel="noopener" data-i18n="pj.code">Code on GitHub</a>
+            </div>
+          </div>
+        </article>
+      </div>
     </section>
 
     <!-- Piano -->
@@ -529,7 +590,19 @@ body{background:transparent!important;position:relative}
       'bb.h':'篮球','bb.tag':'团队配合','bb.p':'篮球讲究看清全场、无私传球、信任另外四名队友。这是团队合作很好的练习。',
       'ct.title':'联系我','ct.p':'感谢您的阅读。如有需要，我可以提供中学毕业证书、雅思成绩单、钢琴文凭及比赛证书的认证副本。',
       'ct.email':'邮箱','ct.phone':'电话','ct.copy':'复制','ct.copied':'已复制','foot':'巴库 · 2026',
-      'now':'正在播放：'
+      'now':'正在播放：',
+      'nav.projects':'项目','cta.projects':'我的项目',
+      'pj.kicker':'我做的东西','pj.title':'我的项目',
+      'pj.intro':'这是我制作并发布的两个项目。两个都是公开的：可以直接在浏览器里试用，代码放在 GitHub 上。',
+      'pj.open':'打开应用','pj.site':'打开网站','pj.code':'GitHub 上的代码',
+      'bv.tag':'人工智能 · 计算机视觉',
+      'bv.what':'<strong>是什么：</strong>一个在浏览器中运行的 AI 拳击教练。把手机摄像头对准自己，它就会统计出拳次数、测量出拳速度，并在护手放低时语音提醒“手抬起来！”。每回合结束后，它会给出一份带有教练笔记和练习方法的报告。',
+      'bv.why':'<strong>为什么做：</strong>在集体课上，一位教练要照看10到20个人，初学者往往几个月都在重复同样的错误。视频分析只有专业队才用得上，巴库普通的拳馆里没有。BoxVision 让每个有手机的人都能用上其中一部分。视频不会离开设备，应用可以离线使用，支持四种语言，在中国大陆也能正常运行。',
+      'bv.built':'技术：MediaPipe 姿态识别（33个身体关键点），用拳馆真实视频人工标注检验过的出拳检测器，134个自动化测试。',
+      'cp.tag':'卫星数据 · 生态',
+      'cp.what':'<strong>是什么：</strong>一个用40年卫星图像展示里海如何从巴库附近海滩后退的网站。拖动滑块，可以看到1985年到2025年各个时期的海岸；预测则显示到2030年海岸可能在哪里。在比尔加和希霍沃，海滩每年大约向海里延伸3米；在较浅的北里海，自1995年以来海面缩小了将近11,000平方公里。',
+      'cp.why':'<strong>为什么做：</strong>里海的水位在下降。巴库人看得见，却很少有数据。这个网站把卫星记录变成人人都能核实的事实，再引向行动：每个人能做些什么的建议，任何人都可以提出如何帮助里海的“想法墙”，以及可以加入的组织链接。',
+      'cp.built':'技术：用 Python 处理 Landsat 和 Sentinel-2 卫星图像（水体指数、海岸线测量、海平面数据），React + TypeScript 网站，经过审核的想法墙，四种语言。'
     },
     az: {
       'nav.letter':'Məktub','nav.record':'Təhsil','nav.piano':'Fortepiano','nav.sport':'İdman','nav.contact':'Əlaqə',
@@ -566,7 +639,19 @@ body{background:transparent!important;position:relative}
       'bb.h':'Basketbol','bb.tag':'Komanda oyunu','bb.p':'Basketbol bütün meydançanı görməyi, topu vaxtında ötürməyi və daha dörd nəfərə güvənməyi tələb edir. Komandada işləmək üçün yaxşı məşqdir.',
       'ct.title':'Əlaqə','ct.p':'Oxuduğunuz üçün təşəkkür edirəm. Məktəb attestatının, IELTS sertifikatının, fortepiano diplomunun və müsabiqə sənədlərinin təsdiqlənmiş surətlərini sorğu əsasında təqdim edə bilərəm.',
       'ct.email':'E-poçt','ct.phone':'Telefon','ct.copy':'Kopyala','ct.copied':'Kopyalandı','foot':'Bakı, 2026',
-      'now':'Səslənir: '
+      'now':'Səslənir: ',
+      'nav.projects':'Layihələr','cta.projects':'Layihələrim',
+      'pj.kicker':'Öz işlərim','pj.title':'Layihələrim',
+      'pj.intro':'Hazırlayıb dərc etdiyim iki layihə. Hər ikisi açıqdır: onları birbaşa brauzerdə yoxlamaq olar, kodu isə GitHub-dadır.',
+      'pj.open':'Tətbiqi aç','pj.site':'Sayta keç','pj.code':'Kod GitHub-da',
+      'bv.tag':'Süni intellekt · kompüter görməsi',
+      'bv.what':'<strong>Nədir.</strong> Brauzerdə işləyən süni intellektli boks məşqçisi. Telefonun kamerasını özünə tutmaq kifayətdir: tətbiq zərbələri sayır, onların sürətini ölçür və müdafiə aşağı düşəndə ucadan «Əllər yuxarı!» deyir. Hər raunddan sonra məşqçinin qeydləri və tapşırıqları ilə hesabat göstərir.',
+      'bv.why':'<strong>Nə üçün.</strong> Qrup məşqində bir məşqçi 10–20 nəfəri izləyir, yeni başlayanlar isə aylarla eyni səhvləri təkrarlayır. Video analiz peşəkar komandalarda var, Bakıdakı adi idman zalında isə yoxdur. BoxVision bunun bir hissəsini telefonu olan hər kəsə verir. Video cihazdan çıxmır, tətbiq internetsiz, dörd dildə və materik Çində işləyir.',
+      'bv.built':'İçində: MediaPipe ilə poza tanınması (bədənin 33 nöqtəsi), zaldakı real videolarda əl ilə işarələnmiş zərbələrlə yoxlanılmış zərbə detektoru, 134 avtomatik test.',
+      'cp.tag':'Peyk məlumatları · ekologiya',
+      'cp.what':'<strong>Nədir.</strong> 40 illik peyk şəkilləri əsasında Xəzərin Bakı ətrafındakı çimərliklərdən necə geri çəkildiyini göstərən sayt. Sürüşdürücü 1985–2025-ci illər üzrə hərəkət edir, proqnoz isə 2030-cu ilə qədər sahilin harada ola biləcəyini göstərir. Bilgəh və Şıxovda çimərlik ildə təxminən 3 metr genişlənir; dayaz şimalda isə dəniz 1995-ci ildən bəri 11 000 km²-ə yaxın sahə itirib.',
+      'cp.why':'<strong>Nə üçün.</strong> Xəzərin səviyyəsi düşür. Bakıda bunu görürlər, amma rəqəmlər adətən olmur. Sayt peyk məlumatlarını hər kəsin yoxlaya biləcəyi faktlara, sonra isə işə çevirir: hər kəsin nə edə biləcəyinə dair məsləhətlər, Xəzərə necə kömək etmək barədə hər kəsin fikir yaza biləcəyi ideyalar divarı və qoşulmaq mümkün olan təşkilatların linkləri.',
+      'cp.built':'İçində: Landsat və Sentinel-2 şəkillərinin Python ilə emalı (su indeksi, sahil xəttinin ölçülməsi, dəniz səviyyəsi məlumatları), React və TypeScript ilə sayt, moderasiyalı ideyalar divarı, dörd dil.'
     },
     ru: {
       'nav.letter':'Письмо','nav.record':'Учёба','nav.piano':'Фортепиано','nav.sport':'Спорт','nav.contact':'Контакты',
@@ -603,7 +688,19 @@ body{background:transparent!important;position:relative}
       'bb.h':'Баскетбол','bb.tag':'Командная игра','bb.p':'В баскетболе нужно видеть всю площадку, вовремя отдавать мяч и доверять ещё четверым. Хорошая тренировка для работы в команде.',
       'ct.title':'Связаться','ct.p':'Спасибо, что дочитали. Заверенные копии школьного аттестата, сертификата IELTS, диплома по фортепиано и конкурсных документов предоставлю по запросу.',
       'ct.email':'Почта','ct.phone':'Телефон','ct.copy':'Копировать','ct.copied':'Скопировано','foot':'Баку, 2026',
-      'now':'Звучит: '
+      'now':'Звучит: ',
+      'nav.projects':'Проекты','cta.projects':'Мои проекты',
+      'pj.kicker':'Сделано мной','pj.title':'Мои проекты',
+      'pj.intro':'Два проекта, которые я сделал и опубликовал. Оба открыты: их можно попробовать прямо в браузере, а код лежит на GitHub.',
+      'pj.open':'Открыть приложение','pj.site':'Открыть сайт','pj.code':'Код на GitHub',
+      'bv.tag':'ИИ · компьютерное зрение',
+      'bv.what':'<strong>Что это.</strong> ИИ-тренер по боксу, который работает в браузере. Достаточно навести на себя камеру телефона: приложение считает удары, измеряет их скорость и вслух говорит «Руки выше!», когда опускается защита. После каждого раунда показывает отчёт с заметками тренера и упражнениями.',
+      'bv.why':'<strong>Зачем.</strong> В группе один тренер следит за 10–20 людьми, и новички месяцами повторяют одни и те же ошибки. Видеоанализ есть у профессиональных команд, но не в обычном зале в Баку. BoxVision даёт часть этого любому, у кого есть телефон. Видео не покидает устройство, приложение работает без интернета, на четырёх языках и в материковом Китае.',
+      'bv.built':'Внутри: распознавание позы MediaPipe (33 точки тела), детектор ударов, проверенный на размеченных вручную записях из зала, 134 автоматических теста.',
+      'cp.tag':'Спутниковые данные · экология',
+      'cp.what':'<strong>Что это.</strong> Сайт, который по спутниковым снимкам за 40 лет показывает, как Каспий отступает от пляжей под Баку. Ползунок проходит по годам с 1985 по 2025, а прогноз показывает, где может оказаться берег к 2030 году. В Бильгяхе и Шихово пляж прирастает примерно на 3 метра в год; на мелководном севере море с 1995 года потеряло почти 11 000 км².',
+      'cp.why':'<strong>Зачем.</strong> Каспий мелеет. В Баку это видят, но цифр обычно нет. Сайт превращает спутниковые данные в факты, которые может проверить каждый, а затем в действия: советы, что может сделать каждый, стена идей, где любой может предложить, как помочь Каспию, и ссылки на организации, к которым можно присоединиться.',
+      'cp.built':'Внутри: обработка снимков Landsat и Sentinel-2 на Python (водный индекс, измерение береговой линии, данные об уровне моря), сайт на React и TypeScript, стена идей с модерацией, четыре языка.'
     }
   };
   T.en = {'ct.copied':'Copied','now':'Playing: '};
