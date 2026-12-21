@@ -443,7 +443,7 @@ body{background:transparent!important;position:relative}
         <h2 data-i18n="pj.title">My projects</h2>
       </header>
       <div>
-        <p class="measure projects-intro rv" data-i18n="pj.intro">Two projects I have made and published. Both are open: you can try them right in the browser, and the code is on GitHub.</p>
+        <p class="measure projects-intro rv" data-i18n="pj.intro">Three projects I have made and published. All of them are open: you can try them right in the browser, and the code is on GitHub.</p>
 
         <article class="project rv">
           <a class="shot" href="https://boxvisionaz.com" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/project-boxvision.jpg" alt="" width="1200" height="750" loading="lazy"></a>
@@ -471,6 +471,21 @@ body{background:transparent!important;position:relative}
             <div class="links">
               <a class="btn solid sm" href="https://caspianpulse.com" target="_blank" rel="noopener" data-i18n="pj.site">Open the site</a>
               <a class="btn sm" href="https://github.com/Jamil2009/caspian-pulse" target="_blank" rel="noopener" data-i18n="pj.code">Code on GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project rv">
+          <a class="shot" href="https://jamil2009.github.io/sportmaps-baku/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/project-sportmaps.jpg" alt="" width="1200" height="750" loading="lazy"></a>
+          <div>
+            <h3>SportMaps Baku</h3>
+            <div class="label tag" data-i18n="sm.tag">Maps · open data · community</div>
+            <p data-i18n="sm.what"><strong>What it is.</strong> A map and directory of sports venues in Baku: football pitches, gyms, and boxing, wrestling and swimming clubs. 681 places with address, nearest metro, opening hours, price level and weekly class schedules. It works offline and in four languages, and every named place has its own page that search engines can find and messengers show with a preview.</p>
+            <p data-i18n="sm.why"><strong>Why.</strong> In Baku it is hard to find where to train near home: many gyms are not on online maps, and classes are often announced only on Instagram. SportMaps shows honestly whether each place was checked in person, and when. Visitors can suggest new places with photos; a moderator reviews each one before it appears on the map.</p>
+            <p class="built" data-i18n="sm.built">Inside: React and TypeScript, a vector map (MapLibre, OpenStreetMap data), Supabase with row-level security and per-sender spam limits, generated pages for search engines, 33 automated tests.</p>
+            <div class="links">
+              <a class="btn solid sm" href="https://jamil2009.github.io/sportmaps-baku/" target="_blank" rel="noopener" data-i18n="pj.site">Open the site</a>
+              <a class="btn sm" href="https://github.com/Jamil2009/sportmaps-baku" target="_blank" rel="noopener" data-i18n="pj.code">Code on GitHub</a>
             </div>
           </div>
         </article>
@@ -635,8 +650,12 @@ body{background:transparent!important;position:relative}
       'nav.projects':'项目','cta.projects':'我的项目',
       'f.cscaV':'数学 90 · 物理 92.5','rec.cscaV':'数学 90 · 物理 92.5','rec.cscaN':'来华留学本科入学学业水平测试，每科满分100分。',
       'pj.kicker':'我做的东西','pj.title':'我的项目',
-      'pj.intro':'这是我制作并发布的两个项目。两个都是公开的：可以直接在浏览器里试用，代码放在 GitHub 上。',
+      'pj.intro':'这是我制作并发布的三个项目。全部公开：可以直接在浏览器里试用，代码放在 GitHub 上。',
       'pj.open':'打开应用','pj.site':'打开网站','pj.code':'GitHub 上的代码',
+      'sm.tag':'地图 · 开放数据 · 社区',
+      'sm.what':'<strong>是什么。</strong>巴库体育场地的地图和目录：足球场、健身房，以及拳击、摔跤和游泳俱乐部。681 个场地，附地址、最近的地铁站、营业时间、价格等级和每周课程表。可离线使用，支持四种语言；每个有名称的场地都有自己的页面，搜索引擎可以找到，发到聊天软件里会显示预览。',
+      'sm.why':'<strong>为什么。</strong>在巴库很难找到家附近可以训练的地方：很多场馆不在网上地图上，课程信息常常只发在 Instagram。SportMaps 如实标明每个场地是否经过实地核实以及核实时间。访客可以附照片推荐新场地，每条推荐都由审核员检查后才会出现在地图上。',
+      'sm.built':'技术：React + TypeScript，矢量地图（MapLibre，OpenStreetMap 数据），带行级安全和按提交者限流的 Supabase，为搜索引擎生成的页面，33 个自动化测试。',
       'bv.tag':'人工智能 · 计算机视觉',
       'bv.what':'<strong>是什么：</strong>一个在浏览器中运行的 AI 拳击教练。把手机摄像头对准自己，它就会统计出拳次数、测量出拳速度，并在护手放低时语音提醒“手抬起来！”。每回合结束后，它会给出一份带有教练笔记和练习方法的报告。',
       'bv.why':'<strong>为什么做：</strong>在集体课上，一位教练要照看10到20个人，初学者往往几个月都在重复同样的错误。视频分析只有专业队才用得上，巴库普通的拳馆里没有。BoxVision 让每个有手机的人都能用上其中一部分。视频不会离开设备，应用可以离线使用，支持四种语言，在中国大陆也能正常运行。',
@@ -685,8 +704,12 @@ body{background:transparent!important;position:relative}
       'nav.projects':'Layihələr','cta.projects':'Layihələrim',
       'f.cscaV':'Riyaziyyat 90 · Fizika 92,5','rec.cscaV':'Riyaziyyat 90 · Fizika 92,5','rec.cscaN':'Çin universitetlərinə bakalavr pilləsinə müraciət edən xarici tələbələr üçün akademik qiymətləndirmə (China Scholastic Competency Assessment). Hər fənn 100 bal üzərindən qiymətləndirilir.',
       'pj.kicker':'Öz işlərim','pj.title':'Layihələrim',
-      'pj.intro':'Hazırlayıb dərc etdiyim iki layihə. Hər ikisi açıqdır: onları birbaşa brauzerdə yoxlamaq olar, kodu isə GitHub-dadır.',
+      'pj.intro':'Hazırlayıb dərc etdiyim üç layihə. Hamısı açıqdır: onları birbaşa brauzerdə yoxlamaq olar, kodu isə GitHub-dadır.',
       'pj.open':'Tətbiqi aç','pj.site':'Sayta keç','pj.code':'Kod GitHub-da',
+      'sm.tag':'Xəritə · açıq məlumat · icma',
+      'sm.what':'<strong>Nədir.</strong> Bakının idman yerlərinin xəritəsi və kataloqu: futbol meydançaları, idman zalları, boks, güləş və üzgüçülük klubları. 681 yer — ünvan, ən yaxın metro, iş saatları, qiymət səviyyəsi və həftəlik məşq cədvəli ilə. İnternetsiz və dörd dildə işləyir; adı olan hər yerin öz səhifəsi var — onu axtarış sistemləri tapır, messencerlər isə önizləmə ilə göstərir.',
+      'sm.why':'<strong>Niyə.</strong> Bakıda evə yaxın harada məşq etməyi tapmaq çətindir: bir çox zal onlayn xəritələrdə yoxdur, məşqlər isə çox vaxt yalnız Instagram-da elan olunur. SportMaps hər yerin şəxsən yoxlanılıb-yoxlanılmadığını və nə vaxt yoxlandığını dürüst göstərir. Ziyarətçilər şəkillərlə yeni yer təklif edə bilər; hər təklifi xəritəyə düşməzdən əvvəl moderator yoxlayır.',
+      'sm.built':'İçində: React və TypeScript, vektor xəritə (MapLibre, OpenStreetMap məlumatları), sətir səviyyəsində təhlükəsizlik və göndərən üzrə spam limitləri olan Supabase, axtarış sistemləri üçün yaradılan səhifələr, 33 avtomatik test.',
       'bv.tag':'Süni intellekt · kompüter görməsi',
       'bv.what':'<strong>Nədir.</strong> Brauzerdə işləyən süni intellektli boks məşqçisi. Telefonun kamerasını özünə tutmaq kifayətdir: tətbiq zərbələri sayır, onların sürətini ölçür və müdafiə aşağı düşəndə ucadan «Əllər yuxarı!» deyir. Hər raunddan sonra məşqçinin qeydləri və tapşırıqları ilə hesabat göstərir.',
       'bv.why':'<strong>Nə üçün.</strong> Qrup məşqində bir məşqçi 10–20 nəfəri izləyir, yeni başlayanlar isə aylarla eyni səhvləri təkrarlayır. Video analiz peşəkar komandalarda var, Bakıdakı adi idman zalında isə yoxdur. BoxVision bunun bir hissəsini telefonu olan hər kəsə verir. Video cihazdan çıxmır, tətbiq internetsiz, dörd dildə və materik Çində işləyir.',
@@ -735,8 +758,12 @@ body{background:transparent!important;position:relative}
       'nav.projects':'Проекты','cta.projects':'Мои проекты',
       'f.cscaV':'Математика 90 · Физика 92,5','rec.cscaV':'Математика 90 · Физика 92,5','rec.cscaN':'Академический тест для иностранных абитуриентов бакалавриата в вузы Китая (China Scholastic Competency Assessment). Каждый предмет оценивается из 100 баллов.',
       'pj.kicker':'Сделано мной','pj.title':'Мои проекты',
-      'pj.intro':'Два проекта, которые я сделал и опубликовал. Оба открыты: их можно попробовать прямо в браузере, а код лежит на GitHub.',
+      'pj.intro':'Три проекта, которые я сделал и опубликовал. Все открыты: их можно попробовать прямо в браузере, а код лежит на GitHub.',
       'pj.open':'Открыть приложение','pj.site':'Открыть сайт','pj.code':'Код на GitHub',
+      'sm.tag':'Карты · открытые данные · сообщество',
+      'sm.what':'<strong>Что это.</strong> Карта и справочник спортивных мест Баку: футбольные поля, тренажёрные залы, клубы бокса, борьбы и плавания. 681 место — с адресом, ближайшим метро, часами работы, уровнем цен и расписанием тренировок по дням. Работает без интернета и на четырёх языках; у каждого места с названием есть своя страница — её находят поисковики, а мессенджеры показывают с превью.',
+      'sm.why':'<strong>Зачем.</strong> В Баку трудно найти, где тренироваться рядом с домом: многих залов нет на онлайн-картах, а о секциях часто пишут только в Instagram. SportMaps честно показывает, проверено ли место лично и когда. Посетители могут предложить новое место с фото; каждую заявку проверяет модератор, прежде чем место появится на карте.',
+      'sm.built':'Внутри: React и TypeScript, векторная карта (MapLibre, данные OpenStreetMap), Supabase с защитой на уровне строк и лимитами от спама для каждого отправителя, сгенерированные страницы для поисковиков, 33 автотеста.',
       'bv.tag':'ИИ · компьютерное зрение',
       'bv.what':'<strong>Что это.</strong> ИИ-тренер по боксу, который работает в браузере. Достаточно навести на себя камеру телефона: приложение считает удары, измеряет их скорость и вслух говорит «Руки выше!», когда опускается защита. После каждого раунда показывает отчёт с заметками тренера и упражнениями.',
       'bv.why':'<strong>Зачем.</strong> В группе один тренер следит за 10–20 людьми, и новички месяцами повторяют одни и те же ошибки. Видеоанализ есть у профессиональных команд, но не в обычном зале в Баку. BoxVision даёт часть этого любому, у кого есть телефон. Видео не покидает устройство, приложение работает без интернета, на четырёх языках и в материковом Китае.',
